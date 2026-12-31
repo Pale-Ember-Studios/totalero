@@ -22,6 +22,9 @@ bun run test
 
 Cada cambio en `main` se prueba y se publica con GitHub Actions. Los detalles están en [DEPLOY.md](DEPLOY.md).
 
-## Diseño y licencia
+## Licencia
 
-El diseño de la interfaz, incluida la distribución de sus elementos, es obra original de Jesús Santoyo. El código usa la licencia [GPL-3.0](LICENSE), que no incluye el nombre ni los logotipos. Consulta las condiciones en [NOTICE.md](NOTICE.md).
+- **Código:** [GPL-3.0](LICENSE).
+- **Diseño visual, nombre y logotipos:** © 2026 Jesús Santoyo, todos los derechos reservados. No se licencian con el código.
+
+Los detalles están en [NOTICE.md](NOTICE.md).
