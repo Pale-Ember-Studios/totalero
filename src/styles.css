@@ -98,53 +98,59 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+/* Pale Ember palette by day. Color means attention: income stays in ink, expenses glow in ember and
+   only debts, deficits and destructive actions turn red. .dark below follows the same rule. */
 :root {
   color-scheme: light;
   --radius: 0.5rem;
-  --background: oklch(0.975 0.004 200);
-  --foreground: oklch(0.2 0.02 250);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.2 0.02 250);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.2 0.02 250);
-  --primary: oklch(0.79 0.12 199);
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.95 0.01 200);
-  --secondary-foreground: oklch(0.3 0.02 250);
-  --muted: oklch(0.955 0.004 200);
-  --muted-foreground: oklch(0.6 0 0);
-  --accent: oklch(0.94 0.04 199);
-  --accent-foreground: oklch(0.55 0.11 199);
-  --destructive: oklch(0.47 0.19 27);
-  --destructive-foreground: oklch(1 0 0);
-  --positive: oklch(0.65 0.13 175);
-  --expense: var(--destructive);
-  --tag-ink: 100%;
-  --success: oklch(0.6 0.11 130);
-  --navy: oklch(0.2 0.04 265);
-  --navy-foreground: oklch(1 0 0);
-  --subtle: oklch(0.78 0.006 200);
-  --border: oklch(0.91 0.005 200);
-  --input: oklch(0.89 0.005 200);
-  --ring: oklch(0.79 0.12 199);
-  --chart-1: oklch(0.79 0.12 199);
-  --chart-2: oklch(0.65 0.13 175);
-  --chart-3: oklch(0.6 0.11 130);
-  --chart-4: oklch(0.47 0.19 27);
-  --chart-5: oklch(0.6 0 0);
-  --sidebar: oklch(1 0 0);
-  --sidebar-foreground: oklch(0.2 0.02 250);
-  --sidebar-primary: oklch(0.79 0.12 199);
-  --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-accent: oklch(0.94 0.04 199);
-  --sidebar-accent-foreground: oklch(0.2 0.02 250);
-  --sidebar-border: oklch(0.91 0.005 200);
-  --sidebar-ring: oklch(0.79 0.12 199);
+  --background: #f7f6f3;
+  --foreground: #242a2f;
+  --card: #ffffff;
+  --card-foreground: #242a2f;
+  --popover: #ffffff;
+  --popover-foreground: #242a2f;
+  --primary: #99592f;
+  --primary-foreground: #ffffff;
+  --secondary: #ecebe7;
+  --secondary-foreground: #242a2f;
+  --muted: #ecebe7;
+  --muted-foreground: #60696e;
+  --accent: #f1e3d8;
+  --accent-foreground: #7d4622;
+  --destructive: #a8323c;
+  --destructive-foreground: #ffffff;
+  --positive: #242a2f;
+  --expense: #99592f;
+  /* Share of the tag color in its text; the rest darkens it by day and lightens it by night. */
+  --tag-ink: 55%;
+  --tag-base: #161517;
+  --success: #7a5c45;
+  --navy: #242a2f;
+  --navy-foreground: #ffffff;
+  --subtle: #60696e;
+  --border: #d7d6d3;
+  --input: #c4c5c3;
+  --ring: #b06b3c;
+  --chart-1: #b06b3c;
+  --chart-2: #242a2f;
+  --chart-3: #7a5c45;
+  --chart-4: #a8323c;
+  --chart-5: #60696e;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #242a2f;
+  --sidebar-primary: #99592f;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #ecebe7;
+  --sidebar-accent-foreground: #242a2f;
+  --sidebar-border: #d7d6d3;
+  --sidebar-ring: #b06b3c;
+  --logo-1: #242a2f;
+  --logo-2: #3f4a52;
+  --logo-3: #c07c4c;
+  --logo-4: #99592f;
 }
 
 .dark {
-  /* Pale Ember palette. Color here means attention: income stays in paper white, expenses glow in
-     ember and only debts, deficits and destructive actions turn reddish. */
   color-scheme: dark;
   --background: #161517;
   --foreground: #f7f6f3;
@@ -169,8 +175,12 @@
   --navy: #161517;
   --navy-foreground: #f7f6f3;
   --subtle: #8f9598;
-  /* Share of the tag color in its text; the rest is white so dark colors stay readable. */
   --tag-ink: 55%;
+  --tag-base: #ffffff;
+  --logo-1: #f7f6f3;
+  --logo-2: #d7d6d3;
+  --logo-3: #dca27a;
+  --logo-4: #b06b3c;
   --border: #38424a;
   --input: #4a555e;
   --ring: #e0a27a;

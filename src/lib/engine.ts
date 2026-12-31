@@ -549,7 +549,8 @@ export type SyncAction = "none" | "push" | "pull" | "mark" | "conflict";
 export function decideSync(i: { localEmpty: boolean; dirty: boolean; syncedAt: number | null; cloudAt: number | null; same: boolean }): SyncAction {
   if (i.cloudAt === null) return i.localEmpty ? "none" : "push";
   if (i.same) return "mark";
-  if (i.localEmpty) return "pull";
+  // Emptied on purpose on a device that was in sync ("reset everything"): the cloud copy goes too.
+  if (i.localEmpty && !(i.dirty && i.syncedAt === i.cloudAt)) return "pull";
   if (i.syncedAt === i.cloudAt) return i.dirty ? "push" : "none";
   return i.syncedAt !== null && !i.dirty ? "pull" : "conflict";
 }

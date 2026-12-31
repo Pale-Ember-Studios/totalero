@@ -21,3 +21,10 @@ bun run test
 ```
 
 Cada cambio en `main` se prueba y se publica con GitHub Actions. Los detalles están en [DEPLOY.md](DEPLOY.md).
+
+## Licencia
+
+- **Código:** [GPL-3.0](LICENSE).
+- **Diseño visual, nombre y logotipos:** © 2026 Jesús Santoyo, todos los derechos reservados. No se licencian con el código.
+
+Los detalles están en [NOTICE.md](NOTICE.md).

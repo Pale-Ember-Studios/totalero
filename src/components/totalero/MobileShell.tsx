@@ -575,7 +575,7 @@ export function MobileTxRow({
 
   const badgeStyle = tag
     ? {
-        color: `color-mix(in oklab, ${tag.color} var(--tag-ink), white)`,
+        color: `color-mix(in oklab, ${tag.color} var(--tag-ink), var(--tag-base))`,
         backgroundColor: `color-mix(in oklab, ${tag.color} 15%, transparent)`,
       }
     : undefined;

@@ -35,7 +35,7 @@ const defaults: AppState = {
   ],
   initialBalance: 0,
   lang: "es",
-  theme: "light",
+  theme: "dark",
   session: null,
   userName: null,
   syncUid: null,

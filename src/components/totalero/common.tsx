@@ -9,41 +9,26 @@ const BODY =
 const COIN =
   "M34.5 29.2A8.4 8.4 0 1 0 34.5 46A8.4 8.4 0 1 0 34.5 29.2ZM34.5 32.3 37.9 37.6 34.5 42.9 31.1 37.6Z";
 
-/** The t that burns around a coin: brand blues and greens by day, Pale Ember stone and ember by night. */
+/** The t that burns around a coin, in Pale Ember stone and ember; the theme sets the tones (--logo-*). */
 export function Logo({ className = "h-8 w-8" }: { className?: string }) {
   // Unique ids: a gradient inside a hidden copy of the logo would not paint the visible one.
   const id = useId().replace(/[^\w-]/g, "");
   return (
     <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
       <defs>
-        <linearGradient id={`${id}a`} gradientUnits="userSpaceOnUse" x1="44" y1="4" x2="30" y2="60">
-          <stop offset="0" stopColor="#4ADDE4" />
-          <stop offset=".45" stopColor="#2AA9D6" />
-          <stop offset="1" stopColor="#0F6CC8" />
+        <linearGradient id={`${id}a`} gradientUnits="userSpaceOnUse" x1="8" y1="30" x2="60" y2="22">
+          <stop offset="0" stopColor="var(--logo-1)" />
+          <stop offset=".42" stopColor="var(--logo-2)" />
+          <stop offset=".72" stopColor="var(--logo-3)" />
+          <stop offset="1" stopColor="var(--logo-4)" />
         </linearGradient>
-        <linearGradient id={`${id}b`} gradientUnits="userSpaceOnUse" x1="38" y1="16" x2="38" y2="52">
-          <stop offset="0" stopColor="#3FDDC0" />
-          <stop offset="1" stopColor="#05A08C" />
-        </linearGradient>
-        <linearGradient id={`${id}c`} gradientUnits="userSpaceOnUse" x1="8" y1="30" x2="60" y2="22">
-          <stop offset="0" stopColor="#F7F6F3" />
-          <stop offset=".42" stopColor="#D7D6D3" />
-          <stop offset=".72" stopColor="#DCA27A" />
-          <stop offset="1" stopColor="#B06B3C" />
-        </linearGradient>
-        <linearGradient id={`${id}d`} gradientUnits="userSpaceOnUse" x1="38" y1="26" x2="38" y2="46">
-          <stop offset="0" stopColor="#DCA27A" />
-          <stop offset="1" stopColor="#B06B3C" />
+        <linearGradient id={`${id}b`} gradientUnits="userSpaceOnUse" x1="38" y1="26" x2="38" y2="46">
+          <stop offset="0" stopColor="var(--logo-3)" />
+          <stop offset="1" stopColor="var(--logo-4)" />
         </linearGradient>
       </defs>
-      <g className="dark:hidden">
-        <path d={BODY} fill={`url(#${id}a)`} />
-        <path d={COIN} fill={`url(#${id}b)`} fillRule="evenodd" />
-      </g>
-      <g className="hidden dark:block">
-        <path d={BODY} fill={`url(#${id}c)`} />
-        <path d={COIN} fill={`url(#${id}d)`} fillRule="evenodd" />
-      </g>
+      <path d={BODY} fill={`url(#${id}a)`} />
+      <path d={COIN} fill={`url(#${id}b)`} fillRule="evenodd" />
     </svg>
   );
 }
