@@ -44,7 +44,7 @@ El flujo `.github/workflows/pages.yml` ya está creado. Publica automáticamente
 6. Agrega `tuusuario.github.io` a los dominios autorizados de Firebase.
 
 ### Dominio propio (opcional)
-En **Settings → Secrets and variables → Actions → Variables**, crea `PAGES_CUSTOM_DOMAIN` con el dominio sin `https://` ni ruta. Configura también ese dominio y su DNS en **Settings → Pages**. El flujo usará `/` y generará `CNAME`. Autoriza el dominio en Firebase.
+El dominio está en `PAGES_CUSTOM_DOMAIN`, dentro de `.github/workflows/pages.yml`, sin `https://` ni ruta. Configura también ese dominio y su DNS en **Settings → Pages**. El flujo usará `/` y generará `CNAME`. Autoriza el dominio en Firebase.
 
 ### Qué produce la publicación
 `bun run build:pages` genera una envoltura estática sin datos de usuario y prepara `dist/client/index.html`, `dist/client/app/index.html`, los recursos y `.nojekyll`. Solo se sube `dist/client`; el servidor generado durante la compilación no se publica en GitHub. Abrir o refrescar `/totalero/app/` sirve un archivo real, sin depender de un truco con `404.html`.

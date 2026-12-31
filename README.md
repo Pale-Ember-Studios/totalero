@@ -2,7 +2,7 @@
 
 Control de flujo de caja por quincenas: saldos, tarjetas, préstamos y proyecciones, en español e inglés.
 
-**[Abrir Totalero](https://paleemberstudios.com/totalero/)** · Un proyecto de [Pale Ember Studios](https://paleemberstudios.com)
+**[Abrir Totalero](https://totalero.paleemberstudios.com/)** · Un proyecto de [Pale Ember Studios](https://paleemberstudios.com)
 
 ## Tus datos
 
