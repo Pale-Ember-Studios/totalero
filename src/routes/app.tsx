@@ -175,13 +175,13 @@ function AppPage() {
                 </td>
                 <td className="px-2 text-muted-foreground">{String(parseDate(tx.date).d).padStart(2, "0")}</td>
                 <td className="px-2">
-                  {tag && <span className="rounded px-2 py-0.5 font-sans text-xs" style={{ color: `color-mix(in oklab, ${tag.color} var(--tag-ink), white)`, backgroundColor: `color-mix(in oklab, ${tag.color} 14%, transparent)` }}>{tag.name}</span>}
+                  {tag && <span className="rounded px-2 py-0.5 font-sans text-xs" style={{ color: `color-mix(in oklab, ${tag.color} var(--tag-ink), var(--tag-base))`, backgroundColor: `color-mix(in oklab, ${tag.color} 14%, transparent)` }}>{tag.name}</span>}
                 </td>
                 <td className="px-2 font-sans">
                   <div className={`font-medium ${tx.enabled ? "" : "line-through"}`}><Num>{tx.concept}</Num></div>
                 </td>
-                <td className={`px-2 text-right ${sign > 0 ? "text-positive" : "dark:text-expense"}`}>{fn(sign * tx.projected)}</td>
-                <td className={`px-2 text-right ${sign > 0 ? "text-positive" : "dark:text-expense"}`}>{tx.done && tx.real !== null ? fn(sign * tx.real) : tx.done ? fn(sign * tx.projected) : "—"}</td>
+                <td className={`px-2 text-right ${sign > 0 ? "text-positive" : "text-expense"}`}>{fn(sign * tx.projected)}</td>
+                <td className={`px-2 text-right ${sign > 0 ? "text-positive" : "text-expense"}`}>{tx.done && tx.real !== null ? fn(sign * tx.real) : tx.done ? fn(sign * tx.projected) : "—"}</td>
                 <td className="px-2 text-right text-destructive">{lb ? fn(lb.debt) : tx.debt ? fn(tx.debt) : "—"}</td>
                 <td className={`px-2 text-right ${lb ? "text-destructive" : tx.real !== null && remaining !== 0 ? (remaining > 0 ? "text-positive" : "text-destructive") : "text-muted-foreground"}`}>{lb ? fn(lb.left) : tx.real !== null ? fn(remaining) : "—"}</td>
                 <td className={`px-2 text-right font-medium ${balance < 0 ? "text-destructive" : ""}`}>{fn(balance)}</td>
@@ -596,7 +596,7 @@ function HalfCard({ title, h, fn }: { title: string; h: Half; fn: (c: number) =>
         <span className={`rounded px-2 py-0.5 text-xs ${ok ? "bg-positive/10 text-positive" : "bg-destructive/10 text-destructive"}`}>{ok ? t.solvent : t.deficit}</span>
       </div>
       <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {[[t.income, h.income, "text-positive"], [t.expense, h.expense, "dark:text-expense"], [t.margin, h.margin, h.margin < 0 ? "text-destructive" : "text-positive"], [t.closing, h.closing, h.closing < 0 ? "text-destructive" : ""]].map(([l, v, c]) => (
+        {[[t.income, h.income, "text-positive"], [t.expense, h.expense, "text-expense"], [t.margin, h.margin, h.margin < 0 ? "text-destructive" : "text-positive"], [t.closing, h.closing, h.closing < 0 ? "text-destructive" : ""]].map(([l, v, c]) => (
           <div key={l as string}>
             <div className="text-[11px] text-muted-foreground">{l}</div>
             <div className={`mt-1 font-num text-base tabular-nums ${c}`}>{(l === t.margin && (v as number) > 0 ? "+" : "") + fn(v as number)}</div>
@@ -650,7 +650,7 @@ function Annual({ all, credit, year, txs, tags, onPick }: { all: ReturnType<type
                   <li key={r.tagId ?? "none"}>
                     <div className="flex justify-between gap-2">
                       <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full bg-muted-foreground" style={g ? { backgroundColor: g.color } : undefined} />{g?.name ?? t.noTag}</span>
-                      <span className="font-num tabular-nums">{r.income > 0 && <span className="mr-3 text-positive">+{fn(r.income)}</span>}{r.expense > 0 && <span className="dark:text-expense">−{fn(r.expense)}</span>}</span>
+                      <span className="font-num tabular-nums">{r.income > 0 && <span className="mr-3 text-positive">+{fn(r.income)}</span>}{r.expense > 0 && <span className="text-expense">−{fn(r.expense)}</span>}</span>
                     </div>
                     <div className="mt-1 h-1.5 overflow-hidden rounded bg-muted"><div className="h-full rounded bg-expense/70" style={{ width: `${exp ? (r.expense / exp) * 100 : 0}%` }} /></div>
                   </li>
@@ -730,7 +730,7 @@ function Annual({ all, credit, year, txs, tags, onPick }: { all: ReturnType<type
                   <td className="px-4 py-2.5 font-sans">{t.months[i]}</td>
                   <td className="px-4 text-right">{fn(m.opening)}</td>
                   <td className="px-4 text-right text-positive">{fn(m.income)}</td>
-                  <td className="px-4 text-right dark:text-expense">{fn(m.expense)}</td>
+                  <td className="px-4 text-right text-expense">{fn(m.expense)}</td>
                   <td className={`px-4 text-right ${m.income - m.expense < 0 ? "text-destructive" : "text-positive"}`}>{fn(m.income - m.expense)}</td>
                   <td className={`px-4 text-right font-medium ${m.closing < 0 ? "text-destructive" : ""}`}>{fn(m.closing)}</td>
                   <td className="px-4 text-right text-destructive">{fn(m.debt + (credit.get(m.key)?.loanDebt ?? 0) + (credit.get(m.key)?.lineUsed ?? 0))}</td>
@@ -740,7 +740,7 @@ function Annual({ all, credit, year, txs, tags, onPick }: { all: ReturnType<type
                 <td className="px-4 py-2.5 font-sans">{t.total}</td>
                 <td className="px-4 text-right">{fn(months[0]!.opening)}</td>
                 <td className="px-4 text-right text-positive">{fn(inc)}</td>
-                <td className="px-4 text-right dark:text-expense">{fn(exp)}</td>
+                <td className="px-4 text-right text-expense">{fn(exp)}</td>
                 <td className={`px-4 text-right ${inc - exp < 0 ? "text-destructive" : "text-positive"}`}>{fn(inc - exp)}</td>
                 <td className={`px-4 text-right ${end < 0 ? "text-destructive" : ""}`}>{fn(end)}</td>
                 <td />
