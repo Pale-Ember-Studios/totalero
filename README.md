@@ -1,0 +1,23 @@
+# Totalero
+
+Control de flujo de caja por quincenas: saldos, tarjetas, préstamos y proyecciones, en español e inglés.
+
+**[Abrir Totalero](https://paleemberstudios.com/totalero/)** · Un proyecto de [Pale Ember Studios](https://paleemberstudios.com)
+
+## Tus datos
+
+- Sin cuenta, todo se guarda solo en tu navegador.
+- Con tu cuenta de Google, se guarda además una copia privada en Firebase para usarla en otros dispositivos.
+- Desde **Respaldos** puedes exportar e importar tus datos cuando quieras.
+
+## Desarrollo
+
+Necesitas [Bun](https://bun.sh).
+
+```sh
+bun install
+bun run dev
+bun run test
+```
+
+Cada cambio en `main` se prueba y se publica con GitHub Actions. Los detalles están en [DEPLOY.md](DEPLOY.md).
