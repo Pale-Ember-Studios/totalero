@@ -119,6 +119,7 @@
   --destructive-foreground: oklch(1 0 0);
   --positive: oklch(0.65 0.13 175);
   --expense: var(--destructive);
+  --tag-ink: 100%;
   --success: oklch(0.6 0.11 130);
   --navy: oklch(0.2 0.04 265);
   --navy-foreground: oklch(1 0 0);
@@ -167,7 +168,9 @@
   --success: #dcc1ad;
   --navy: #161517;
   --navy-foreground: #f7f6f3;
-  --subtle: #56626a;
+  --subtle: #8f9598;
+  /* Share of the tag color in its text; the rest is white so dark colors stay readable. */
+  --tag-ink: 55%;
   --border: #38424a;
   --input: #4a555e;
   --ring: #e0a27a;

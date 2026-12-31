@@ -174,7 +174,7 @@ function AppPage() {
                 </td>
                 <td className="px-2 text-muted-foreground">{String(parseDate(tx.date).d).padStart(2, "0")}</td>
                 <td className="px-2">
-                  {tag && <span className="rounded px-2 py-0.5 font-sans text-xs" style={{ color: tag.color, backgroundColor: `color-mix(in oklab, ${tag.color} 14%, transparent)` }}>{tag.name}</span>}
+                  {tag && <span className="rounded px-2 py-0.5 font-sans text-xs" style={{ color: `color-mix(in oklab, ${tag.color} var(--tag-ink), white)`, backgroundColor: `color-mix(in oklab, ${tag.color} 14%, transparent)` }}>{tag.name}</span>}
                 </td>
                 <td className="px-2 font-sans">
                   <div className={`font-medium ${tx.enabled ? "" : "line-through"}`}><Num>{tx.concept}</Num></div>
