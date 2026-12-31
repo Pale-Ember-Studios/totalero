@@ -77,7 +77,7 @@ export function TxDialog({ open, onOpenChange, tx, defaultDate }: { open: boolea
         <div className="grid grid-cols-2 gap-3">
           <div className="col-span-2 flex gap-2">
             {(["expense", "income"] as const).map((ty) => (
-              <button key={ty} onClick={() => setF({ ...f, type: ty })} className={`flex-1 rounded-md border py-2 text-sm font-medium ${f.type === ty ? (ty === "income" ? "border-positive bg-positive/10 text-positive" : "border-destructive bg-destructive/10 text-destructive") : "text-muted-foreground"}`}>
+              <button key={ty} onClick={() => setF({ ...f, type: ty })} className={`flex-1 rounded-md border py-2 text-sm font-medium ${f.type === ty ? (ty === "income" ? "border-positive bg-positive/10 text-positive" : "border-expense bg-expense/10 text-expense") : "text-muted-foreground"}`}>
                 {ty === "income" ? t.incomeF : t.expenseF}
               </button>
             ))}
@@ -127,7 +127,7 @@ export function TxDialog({ open, onOpenChange, tx, defaultDate }: { open: boolea
             <div key={k}>
               <Label>{label}</Label>
               <div className="relative">
-                <span className={`pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 font-num text-sm font-semibold ${f.type === "income" ? "text-positive" : "text-destructive"}`}>{f.type === "income" ? "+" : "−"}</span>
+                <span className={`pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 font-num text-sm font-semibold ${f.type === "income" ? "text-positive" : "text-expense"}`}>{f.type === "income" ? "+" : "−"}</span>
                 <Input inputMode="decimal" value={f[k]} onChange={set(k)} className="pl-7 font-num" />
               </div>
             </div>

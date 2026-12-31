@@ -117,7 +117,7 @@ export function CardsSection({ year, month }: { year: number; month: number }) {
                     <div className="relative grid h-9 w-9 place-items-center rounded-full bg-primary/10 text-primary">
                       <CardIcon className="h-4 w-4" />
                       {paid && (
-                        <span className="absolute -bottom-0.5 -right-0.5 grid h-4 w-4 place-items-center rounded-full border-2 border-card bg-positive text-white">
+                        <span className="absolute -bottom-0.5 -right-0.5 grid h-4 w-4 place-items-center rounded-full border-2 border-card bg-positive text-white dark:text-background">
                           <Check className="h-2.5 w-2.5" strokeWidth={3.25} />
                         </span>
                       )}

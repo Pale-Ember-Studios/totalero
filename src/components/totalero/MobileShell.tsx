@@ -575,7 +575,7 @@ export function MobileTxRow({
 
   const badgeStyle = tag
     ? {
-        color: tag.color,
+        color: `color-mix(in oklab, ${tag.color} var(--tag-ink), white)`,
         backgroundColor: `color-mix(in oklab, ${tag.color} 15%, transparent)`,
       }
     : undefined;
@@ -614,7 +614,7 @@ export function MobileTxRow({
             <ArrowUpRight className="h-4 w-4" strokeWidth={2.25} />
           )}
           {tx.done && (
-            <span className="absolute -bottom-0.5 -right-0.5 grid h-4 w-4 place-items-center rounded-full border-2 border-card bg-positive text-white">
+            <span className="absolute -bottom-0.5 -right-0.5 grid h-4 w-4 place-items-center rounded-full border-2 border-card bg-positive text-white dark:text-background">
               <Check className="h-2.5 w-2.5" strokeWidth={3.25} />
             </span>
           )}
@@ -647,7 +647,7 @@ export function MobileTxRow({
       >
         <div
           className={`text-sm font-semibold ${
-            sign > 0 ? "text-positive" : tx.done ? "text-muted-foreground" : "text-destructive"
+            sign > 0 ? "text-positive" : tx.done ? "text-muted-foreground" : "text-expense"
           }`}
         >
           {sign > 0 ? `+${fm(shownAmount)}` : `-${fm(shownAmount)}`}
