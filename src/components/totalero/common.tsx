@@ -1,21 +1,49 @@
+import { useId } from "react";
 import { Info, Languages, Moon, Sun } from "lucide-react";
 import { toast } from "sonner";
 import { setState, useApp } from "@/lib/store";
 import { useT } from "@/lib/i18n";
 
+const BODY =
+  "M13 11.5 22 5.5V38.5C22 45.8 27 50.8 34.5 50.8C42 50.8 47 45.5 47 38.5C47 32.5 43.5 29 42.5 24C41.2 17 44.5 9 52 3C51.5 10.5 54 15.5 56.5 20.5C59.3 26 61.5 31 61.5 37.5C61.5 51 50.5 61 35.5 61C21.5 61 13 52 13 39ZM4 17.5H35.5L31.3 25.5H4Z";
+const COIN =
+  "M34.5 29.2A8.4 8.4 0 1 0 34.5 46A8.4 8.4 0 1 0 34.5 29.2ZM34.5 32.3 37.9 37.6 34.5 42.9 31.1 37.6Z";
+
+/** The t that burns around a coin: brand blues and greens by day, Pale Ember stone and ember by night. */
 export function Logo({ className = "h-8 w-8" }: { className?: string }) {
+  // Unique ids: a gradient inside a hidden copy of the logo would not paint the visible one.
+  const id = useId().replace(/[^\w-]/g, "");
   return (
     <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
       <defs>
-        <linearGradient id="tlg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="var(--primary)" />
-          <stop offset="1" stopColor="oklch(0.5 0.17 255)" />
+        <linearGradient id={`${id}a`} gradientUnits="userSpaceOnUse" x1="44" y1="4" x2="30" y2="60">
+          <stop offset="0" stopColor="#4ADDE4" />
+          <stop offset=".45" stopColor="#2AA9D6" />
+          <stop offset="1" stopColor="#0F6CC8" />
+        </linearGradient>
+        <linearGradient id={`${id}b`} gradientUnits="userSpaceOnUse" x1="38" y1="16" x2="38" y2="52">
+          <stop offset="0" stopColor="#3FDDC0" />
+          <stop offset="1" stopColor="#05A08C" />
+        </linearGradient>
+        <linearGradient id={`${id}c`} gradientUnits="userSpaceOnUse" x1="8" y1="30" x2="60" y2="22">
+          <stop offset="0" stopColor="#F7F6F3" />
+          <stop offset=".42" stopColor="#D7D6D3" />
+          <stop offset=".72" stopColor="#DCA27A" />
+          <stop offset="1" stopColor="#B06B3C" />
+        </linearGradient>
+        <linearGradient id={`${id}d`} gradientUnits="userSpaceOnUse" x1="38" y1="26" x2="38" y2="46">
+          <stop offset="0" stopColor="#DCA27A" />
+          <stop offset="1" stopColor="#B06B3C" />
         </linearGradient>
       </defs>
-      <path d="M6 8h30v8H25v26h-8V16H6z" fill="url(#tlg)" />
-      <path d="M8 26c0 18 10 30 24 30s24-12 26-34l5 3-2-14-12 7 5 2c-2 17-10 28-22 28S14 44 14 26z" fill="url(#tlg)" />
-      <rect x="30" y="30" width="6" height="14" rx="1" fill="var(--positive)" />
-      <rect x="40" y="22" width="6" height="18" rx="1" fill="var(--positive)" />
+      <g className="dark:hidden">
+        <path d={BODY} fill={`url(#${id}a)`} />
+        <path d={COIN} fill={`url(#${id}b)`} fillRule="evenodd" />
+      </g>
+      <g className="hidden dark:block">
+        <path d={BODY} fill={`url(#${id}c)`} />
+        <path d={COIN} fill={`url(#${id}d)`} fillRule="evenodd" />
+      </g>
     </svg>
   );
 }
