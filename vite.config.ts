@@ -14,7 +14,7 @@ import type { ConfigEnv } from "vite";
 export default (env: ConfigEnv) => {
   const { mode } = env;
   const pages = mode === "pages";
-  // Build-time only; ordinary Lovable builds keep the existing Worker target.
+  // Build-time only; other builds keep the default Worker target.
   const base = pages ? normalizeBasePath(process.env['VITE_BASE_PATH']) : "/";
   return defineConfig({
     vite: { base },

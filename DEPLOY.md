@@ -6,12 +6,10 @@
 
 Hoy los cálculos y los datos de invitado siguen en el navegador; Google y los respaldos llaman directamente a Firebase. No hay servidor propio: no hace falta.
 
-La vista previa de Lovable conserva su configuración normal.
-
 ## 1. Firebase (Google + respaldo en la nube)
 1. Entra a https://console.firebase.google.com → **Agregar proyecto** → nombre "totalero" (Analytics opcional).
 2. **Authentication → Comenzar → Método de acceso → Google → Habilitar** y guarda.
-3. **Authentication → Configuración → Dominios autorizados**: agrega el dominio donde vivirá la app (p. ej. `tuusuario.github.io` o el de Lovable).
+3. **Authentication → Configuración → Dominios autorizados**: agrega el dominio donde vivirá la app (p. ej. `tuusuario.github.io`).
 4. **Firestore Database → Crear base de datos** (modo producción) y en **Reglas** pega:
    ```
    rules_version = '2';
@@ -36,7 +34,7 @@ Uso: "Continuar con Google" inicia sesión; en **Respaldo** aparecen "Guardar en
 
 ## 2. GitHub Pages
 El flujo `.github/workflows/pages.yml` ya está creado. Publica automáticamente al recibir cambios en `main`, o manualmente desde **Actions → Publish Totalero to GitHub Pages → Run workflow**.
-1. Crea el repositorio en GitHub con el código (desde Lovable: Configuración → GitHub → Conectar).
+1. Crea el repositorio en GitHub con el código.
 2. En el repo: **Settings → Secrets and variables → Actions** agrega las 4 `VITE_FIREBASE_*`.
 3. **Settings → Pages → Source: GitHub Actions**.
 4. Confirma que tu rama sea `main`; si tiene otro nombre, cambia `branches: [main]` en el flujo. Revisa **Actions** hasta que termine la publicación y abre la URL de **Settings → Pages**.

@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import { normalizeBasePath } from "./deployment.mjs";
 
 const output = resolve("dist/client");
-// Outside Lovable (e.g. GitHub Actions) Nitro writes static files to .output/public.
+// Nitro writes static files to .output/public.
 const alt = resolve(".output/public");
 if (!existsSync(resolve(output, "_shell.html")) && existsSync(resolve(alt, "_shell.html"))) {
   await rm(output, { recursive: true, force: true });
