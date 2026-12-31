@@ -24,3 +24,5 @@ jobs:
         run: bun run test
       - name: Compilar
         run: bun run build:pages
+      - name: Avisos incluidos
+        run: test -f dist/client/privacidad/index.html && test -f dist/client/legal/index.html && test -f dist/client/avisos.css

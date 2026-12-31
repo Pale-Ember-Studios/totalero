@@ -3,7 +3,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Briefcase, CreditCard, Droplet, LogIn, ShieldCheck, BadgeDollarSign } from "lucide-react";
 import { toast } from "sonner";
 import { GoogleG, Logo, TopIcons } from "@/components/totalero/common";
-import { Num } from "@/components/totalero/Num";
+import { Footer, PRIVACY_URL } from "@/components/totalero/Footer";
 import { useT } from "@/lib/i18n";
 import { setState, useApp, useLoaded } from "@/lib/store";
 import { firebaseConfigured, signInWithGoogle } from "@/lib/firebase";
@@ -67,6 +67,10 @@ function Landing() {
             <GoogleG />
             {t.google}
           </button>
+          {/* Financial data needs express consent (LFPDPPP, art. 7), so it is stated at the button itself. */}
+          <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
+            {t.consent} <a href={PRIVACY_URL} className="text-foreground underline underline-offset-2">{t.privacyNotice.toLowerCase()}</a>.
+          </p>
           <div className="my-3 flex items-center gap-4 text-xs text-muted-foreground">
             <div className="h-px flex-1 bg-border" />
             {t.or}
@@ -88,7 +92,7 @@ function Landing() {
           </div>
         </div>
       </main>
-      <footer className="border-t py-3 text-center text-[10px] text-muted-foreground"><Num>{t.footer}</Num></footer>
+      <Footer />
     </div>
   );
 }

@@ -4,6 +4,7 @@ import { HandCoins, BarChart3, CalendarDays, ChevronDown, ChevronLeft, ChevronRi
 import { toast } from "sonner";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Logo, TopIcons } from "@/components/totalero/common";
+import { Footer } from "@/components/totalero/Footer";
 import { Num } from "@/components/totalero/Num";
 import { TxDialog } from "@/components/totalero/TxDialog";
 import { LinesSection, LoansSection } from "@/components/totalero/Credits";
@@ -219,7 +220,7 @@ function AppPage() {
   );
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="flex min-h-screen flex-col bg-background">
       {/* Mobile Header + Slide-Out Drawer (< md) */}
       <MobileHeader
         year={year}
@@ -320,7 +321,7 @@ function AppPage() {
       </nav>
       </div>
 
-      <main className="space-y-4 px-3.5 pb-24 pt-3.5 md:px-7 md:py-5">
+      <main className="min-w-0 flex-1 space-y-4 px-3.5 py-3.5 md:px-7 md:py-5">
         {view === "annual" ? (
           <Annual all={all} credit={credit} year={year} txs={s.txs} tags={s.tags} onPick={(m) => { setMonth(m); setView("monthly"); setMobileTab("overview"); }} />
         ) : (
@@ -560,6 +561,9 @@ function AppPage() {
           </>
         )}
       </main>
+
+      {/* On mobile the extra space keeps the floating button off the text. */}
+      <Footer className="pb-20 md:pb-0" />
 
       <MobileFab onClick={() => setEdit({ open: true, tx: null })} label={t.newTx} />
 

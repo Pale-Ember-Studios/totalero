@@ -106,13 +106,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
-const themeScript = `try{if(JSON.parse(localStorage.getItem("totalero:v1")).theme==="dark")document.documentElement.classList.add("dark")}catch{}`;
+const themeScript = `try{if(JSON.parse(localStorage.getItem("totalero:v1")).theme==="light")document.documentElement.classList.remove("dark")}catch{}`;
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="es" suppressHydrationWarning>
+    <html lang="es" className="dark" suppressHydrationWarning>
       <head>
-        {/* Applies the saved theme before the first paint, so dark mode does not flash white. */}
+        {/* Applies the saved theme before the first paint, so light mode does not flash dark. */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <HeadContent />
       </head>

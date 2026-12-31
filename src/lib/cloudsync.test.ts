@@ -31,6 +31,11 @@ describe("decideSync", () => {
   it("loads the cloud copy on a device with no data", () => {
     expect(decideSync({ ...base, localEmpty: true })).toBe("pull");
   });
+  it("empties the cloud copy when a synced device is reset, but never one it has not seen", () => {
+    expect(decideSync({ ...base, localEmpty: true, dirty: true, syncedAt: 10 })).toBe("push");
+    expect(decideSync({ ...base, localEmpty: true, dirty: true, syncedAt: 5 })).toBe("pull");
+    expect(decideSync({ ...base, localEmpty: true, dirty: true })).toBe("pull");
+  });
   it("saves local changes only while the cloud is still the copy this device last saw", () => {
     expect(decideSync({ ...base, syncedAt: 10, dirty: true })).toBe("push");
     expect(decideSync({ ...base, syncedAt: 10 })).toBe("none");
